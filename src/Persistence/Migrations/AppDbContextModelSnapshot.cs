@@ -88,9 +88,9 @@ namespace Persistence.Migrations
 
                     b.Property<string>("Destination")
                         .IsRequired()
-                        .HasMaxLength(3)
                         .HasColumnType("TEXT")
-                        .HasColumnName("destination");
+                        .HasColumnName("destination")
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
 
                     b.Property<string>("Dimensions")
                         .HasColumnType("TEXT")
@@ -114,9 +114,9 @@ namespace Persistence.Migrations
 
                     b.Property<string>("Origin")
                         .IsRequired()
-                        .HasMaxLength(3)
                         .HasColumnType("TEXT")
-                        .HasColumnName("origin");
+                        .HasColumnName("origin")
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
 
                     b.Property<string>("OwnerId")
                         .IsRequired()
@@ -169,6 +169,12 @@ namespace Persistence.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("INTEGER")
                         .HasColumnName("access_failed_count");
+
+                    b.Property<string>("AddressInfo")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("address_info")
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
@@ -234,7 +240,15 @@ namespace Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(11)
                         .HasColumnType("TEXT")
-                        .HasColumnName("personal_id");
+                        .HasColumnName("personal_id")
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true)
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsQueryable", true)
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
+
+                    b.Property<string>("PersonalIdShadowHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("personal_id_shadow_hash");
 
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("TEXT")
@@ -361,9 +375,9 @@ namespace Persistence.Migrations
 
                     b.Property<string>("Destination")
                         .IsRequired()
-                        .HasMaxLength(3)
                         .HasColumnType("TEXT")
-                        .HasColumnName("destination");
+                        .HasColumnName("destination")
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
 
                     b.Property<DateTime?>("LastModified")
                         .HasColumnType("TEXT")
@@ -381,9 +395,9 @@ namespace Persistence.Migrations
 
                     b.Property<string>("Origin")
                         .IsRequired()
-                        .HasMaxLength(3)
                         .HasColumnType("TEXT")
-                        .HasColumnName("origin");
+                        .HasColumnName("origin")
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
 
                     b.Property<DateTimeOffset>("Start")
                         .HasColumnType("TEXT")
@@ -395,7 +409,7 @@ namespace Persistence.Migrations
                     b.ToTable("race");
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<Domain.Aggregates.UserId>", b =>
+            modelBuilder.Entity("Domain.Entities.Role", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("TEXT")
@@ -597,7 +611,7 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<Domain.Aggregates.UserId>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<Domain.Aggregates.UserId>", null)
+                    b.HasOne("Domain.Entities.Role", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -627,7 +641,7 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<Domain.Aggregates.UserId>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<Domain.Aggregates.UserId>", null)
+                    b.HasOne("Domain.Entities.Role", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
