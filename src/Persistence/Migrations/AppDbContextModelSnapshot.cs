@@ -172,7 +172,6 @@ namespace Persistence.Migrations
                         .HasColumnName("access_failed_count");
 
                     b.Property<string>("AddressInfo")
-                        .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("address_info")
                         .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
@@ -269,6 +268,10 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("phone_number_shadow_hash");
 
+                    b.Property<int>("RoomCode")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("room_code");
+
                     b.Property<string>("SecurityStamp")
                         .IsRequired()
                         .HasMaxLength(36)
@@ -300,6 +303,10 @@ namespace Persistence.Migrations
                     b.HasIndex("PersonalId")
                         .IsUnique()
                         .HasDatabaseName("i_x_user_personal_id");
+
+                    b.HasIndex("RoomCode")
+                        .IsUnique()
+                        .HasDatabaseName("i_x_user_room_code");
 
                     b.ToTable("user");
                 });
