@@ -147,7 +147,7 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("website_address");
 
-                    b.Property<double?>("WeightGrams")
+                    b.Property<float?>("WeightGrams")
                         .HasColumnType("REAL")
                         .HasColumnName("weight_grams");
 
@@ -159,6 +159,10 @@ namespace Persistence.Migrations
 
                     b.HasIndex("RaceId")
                         .HasDatabaseName("i_x_package_race_id");
+
+                    b.HasIndex("TrackingCode")
+                        .IsUnique()
+                        .HasDatabaseName("i_x_package_tracking_code");
 
                     b.ToTable("package");
                 });
@@ -403,9 +407,9 @@ namespace Persistence.Migrations
 
                     b.Property<string>("Destination")
                         .IsRequired()
+                        .HasMaxLength(4)
                         .HasColumnType("TEXT")
-                        .HasColumnName("destination")
-                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+                        .HasColumnName("destination");
 
                     b.Property<DateTime?>("LastModified")
                         .HasColumnType("TEXT")
@@ -423,9 +427,9 @@ namespace Persistence.Migrations
 
                     b.Property<string>("Origin")
                         .IsRequired()
+                        .HasMaxLength(4)
                         .HasColumnType("TEXT")
-                        .HasColumnName("origin")
-                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+                        .HasColumnName("origin");
 
                     b.Property<DateTimeOffset>("Start")
                         .HasColumnType("TEXT")
