@@ -178,6 +178,7 @@ namespace Persistence.Migrations
                         .HasColumnName("access_failed_count");
 
                     b.Property<string>("AddressInfo")
+                        .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("address_info")
                         .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
@@ -240,6 +241,10 @@ namespace Persistence.Migrations
                     b.Property<DateTimeOffset?>("LockoutEnd")
                         .HasColumnType("TEXT")
                         .HasColumnName("lockout_end");
+
+                    b.Property<bool>("NotifyBySms")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("notify_by_sms");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
