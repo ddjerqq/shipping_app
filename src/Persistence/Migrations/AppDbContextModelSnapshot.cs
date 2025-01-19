@@ -280,6 +280,10 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("phone_number_shadow_hash");
 
+                    b.Property<int>("Role")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("role");
+
                     b.Property<int>("RoomCode")
                         .HasColumnType("INTEGER")
                         .HasColumnName("room_code");
@@ -446,117 +450,6 @@ namespace Persistence.Migrations
                     b.ToTable("race");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Role", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("id");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .IsRequired()
-                        .HasMaxLength(36)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("concurrency_stamp");
-
-                    b.Property<DateTime>("Created")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created");
-
-                    b.Property<string>("CreatedBy")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_by");
-
-                    b.Property<DateTime?>("Deleted")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("deleted");
-
-                    b.Property<string>("DeletedBy")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("deleted_by");
-
-                    b.Property<DateTime?>("LastModified")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("last_modified");
-
-                    b.Property<string>("LastModifiedBy")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("last_modified_by");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("name");
-
-                    b.HasKey("Id")
-                        .HasName("p_k_role");
-
-                    b.HasIndex("Name")
-                        .IsUnique()
-                        .HasDatabaseName("i_x_role_name");
-
-                    b.ToTable("role");
-                });
-
-            modelBuilder.Entity("Domain.Entities.RoleClaim", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("id");
-
-                    b.Property<string>("ClaimType")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("claim_type");
-
-                    b.Property<string>("ClaimValue")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("claim_value");
-
-                    b.Property<DateTime>("Created")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created");
-
-                    b.Property<string>("CreatedBy")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_by");
-
-                    b.Property<DateTime?>("Deleted")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("deleted");
-
-                    b.Property<string>("DeletedBy")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("deleted_by");
-
-                    b.Property<DateTime?>("LastModified")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("last_modified");
-
-                    b.Property<string>("LastModifiedBy")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("last_modified_by");
-
-                    b.Property<string>("RoleId")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("role_id");
-
-                    b.HasKey("Id")
-                        .HasName("p_k_role_claim");
-
-                    b.HasIndex("RoleId")
-                        .HasDatabaseName("i_x_role_claim_role_id");
-
-                    b.ToTable("role_claim");
-                });
-
             modelBuilder.Entity("Domain.Entities.UserClaim", b =>
                 {
                     b.Property<string>("Id")
@@ -565,13 +458,11 @@ namespace Persistence.Migrations
 
                     b.Property<string>("ClaimType")
                         .IsRequired()
-                        .HasMaxLength(64)
                         .HasColumnType("TEXT")
                         .HasColumnName("claim_type");
 
                     b.Property<string>("ClaimValue")
                         .IsRequired()
-                        .HasMaxLength(256)
                         .HasColumnType("TEXT")
                         .HasColumnName("claim_value");
 
@@ -691,25 +582,6 @@ namespace Persistence.Migrations
                     b.ToTable("user_login");
                 });
 
-            modelBuilder.Entity("Domain.Entities.UserRole", b =>
-                {
-                    b.Property<string>("UserId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("user_id");
-
-                    b.Property<string>("RoleId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("role_id");
-
-                    b.HasKey("UserId", "RoleId")
-                        .HasName("p_k_user_role");
-
-                    b.HasIndex("RoleId")
-                        .HasDatabaseName("i_x_user_role_role_id");
-
-                    b.ToTable("user_role");
-                });
-
             modelBuilder.Entity("Domain.Aggregates.Package", b =>
                 {
                     b.HasOne("Domain.Aggregates.User", "Owner")
@@ -750,18 +622,6 @@ namespace Persistence.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Domain.Entities.RoleClaim", b =>
-                {
-                    b.HasOne("Domain.Entities.Role", "Role")
-                        .WithMany("Claims")
-                        .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("f_k_role_claim_role_role_id");
-
-                    b.Navigation("Role");
-                });
-
             modelBuilder.Entity("Domain.Entities.UserClaim", b =>
                 {
                     b.HasOne("Domain.Aggregates.User", "User")
@@ -786,27 +646,6 @@ namespace Persistence.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Domain.Entities.UserRole", b =>
-                {
-                    b.HasOne("Domain.Entities.Role", "Role")
-                        .WithMany()
-                        .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("f_k_user_role_role_role_id");
-
-                    b.HasOne("Domain.Aggregates.User", "User")
-                        .WithMany("Roles")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("f_k_user_role_user_user_id");
-
-                    b.Navigation("Role");
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("Domain.Aggregates.Package", b =>
                 {
                     b.Navigation("Statuses");
@@ -819,18 +658,11 @@ namespace Persistence.Migrations
                     b.Navigation("Logins");
 
                     b.Navigation("Packages");
-
-                    b.Navigation("Roles");
                 });
 
             modelBuilder.Entity("Domain.Entities.Race", b =>
                 {
                     b.Navigation("Packages");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Role", b =>
-                {
-                    b.Navigation("Claims");
                 });
 #pragma warning restore 612, 618
         }
