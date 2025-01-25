@@ -142,7 +142,6 @@ namespace Persistence.Migrations
                         .HasColumnName("tracking_code");
 
                     b.Property<string>("WebsiteAddress")
-                        .IsRequired()
                         .HasMaxLength(32)
                         .HasColumnType("TEXT")
                         .HasColumnName("website_address");
@@ -238,7 +237,7 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("last_modified_by");
 
-                    b.Property<DateTimeOffset?>("LockoutEnd")
+                    b.Property<DateTime?>("LockoutEnd")
                         .HasColumnType("TEXT")
                         .HasColumnName("lockout_end");
 
@@ -342,7 +341,7 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("created_by");
 
-                    b.Property<DateTimeOffset>("Date")
+                    b.Property<DateTime>("Date")
                         .HasColumnType("TEXT")
                         .HasColumnName("date");
 
@@ -367,13 +366,13 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("package_id");
 
+                    b.Property<string>("StaffId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("staff_id");
+
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER")
                         .HasColumnName("status");
-
-                    b.Property<string>("UserId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("user_id");
 
                     b.HasKey("Id")
                         .HasName("p_k_package_reception_status");
@@ -381,8 +380,8 @@ namespace Persistence.Migrations
                     b.HasIndex("PackageId")
                         .HasDatabaseName("i_x_package_reception_status_package_id");
 
-                    b.HasIndex("UserId")
-                        .HasDatabaseName("i_x_package_reception_status_user_id");
+                    b.HasIndex("StaffId")
+                        .HasDatabaseName("i_x_package_reception_status_staff_id");
 
                     b.ToTable("package_reception_status");
                 });
@@ -393,7 +392,7 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("id");
 
-                    b.Property<DateTimeOffset>("Arrival")
+                    b.Property<DateTime>("Arrival")
                         .HasColumnType("TEXT")
                         .HasColumnName("arrival");
 
@@ -440,12 +439,16 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("origin");
 
-                    b.Property<DateTimeOffset>("Start")
+                    b.Property<DateTime>("Start")
                         .HasColumnType("TEXT")
                         .HasColumnName("start");
 
                     b.HasKey("Id")
                         .HasName("p_k_race");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasDatabaseName("i_x_race_name");
 
                     b.ToTable("race");
                 });
@@ -535,7 +538,7 @@ namespace Persistence.Migrations
                         .HasColumnName("ip_address")
                         .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
 
-                    b.Property<DateTimeOffset>("LastActive")
+                    b.Property<DateTime>("LastActive")
                         .HasColumnType("TEXT")
                         .HasColumnName("last_active");
 
@@ -604,22 +607,20 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.Entities.PackageReceptionStatus", b =>
                 {
-                    b.HasOne("Domain.Aggregates.Package", "Package")
+                    b.HasOne("Domain.Aggregates.Package", null)
                         .WithMany("Statuses")
                         .HasForeignKey("PackageId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("f_k_package_reception_status_package_package_id");
 
-                    b.HasOne("Domain.Aggregates.User", "User")
+                    b.HasOne("Domain.Aggregates.User", "Staff")
                         .WithMany()
-                        .HasForeignKey("UserId")
+                        .HasForeignKey("StaffId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .HasConstraintName("f_k_package_reception_status_user_user_id");
+                        .HasConstraintName("f_k_package_reception_status_user_staff_id");
 
-                    b.Navigation("Package");
-
-                    b.Navigation("User");
+                    b.Navigation("Staff");
                 });
 
             modelBuilder.Entity("Domain.Entities.UserClaim", b =>
