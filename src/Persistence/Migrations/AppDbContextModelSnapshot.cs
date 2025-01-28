@@ -146,9 +146,9 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("website_address");
 
-                    b.Property<float?>("WeightGrams")
+                    b.Property<float?>("Weight")
                         .HasColumnType("REAL")
-                        .HasColumnName("weight_grams");
+                        .HasColumnName("weight");
 
                     b.HasKey("Id")
                         .HasName("p_k_package");
