@@ -141,8 +141,8 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("website_address");
 
-                    b.Property<float?>("Weight")
-                        .HasColumnType("REAL")
+                    b.Property<long?>("Weight")
+                        .HasColumnType("INTEGER")
                         .HasColumnName("weight");
 
                     b.ComplexProperty<Dictionary<string, object>>("TrackingCode", "Domain.Aggregates.Package.TrackingCode#TrackingCode", b1 =>
@@ -180,6 +180,11 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("address_info")
                         .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+
+                    b.Property<string>("Balance")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("balance");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
