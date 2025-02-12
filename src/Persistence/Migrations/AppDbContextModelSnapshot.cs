@@ -105,6 +105,10 @@ namespace Persistence.Migrations
                         .HasColumnType("INTEGER")
                         .HasColumnName("is_paid");
 
+                    b.Property<bool>("IsProhibited")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("is_prohibited");
+
                     b.Property<int>("ItemCount")
                         .HasColumnType("INTEGER")
                         .HasColumnName("item_count");
