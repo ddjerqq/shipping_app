@@ -131,6 +131,10 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("picture_file_key");
 
+                    b.Property<string>("PricePerKg")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("price_per_kg");
+
                     b.Property<string>("RaceId")
                         .HasColumnType("TEXT")
                         .HasColumnName("race_id");
