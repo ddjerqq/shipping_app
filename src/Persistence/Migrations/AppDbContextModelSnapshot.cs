@@ -144,6 +144,10 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("retail_price");
 
+                    b.Property<string>("SenderId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("sender_id");
+
                     b.Property<string>("WebsiteAddress")
                         .HasMaxLength(32)
                         .HasColumnType("TEXT")
@@ -169,6 +173,9 @@ namespace Persistence.Migrations
 
                     b.HasIndex("RaceId")
                         .HasDatabaseName("i_x_package_race_id");
+
+                    b.HasIndex("SenderId")
+                        .HasDatabaseName("i_x_package_sender_id");
 
                     b.ToTable("package");
                 });
@@ -600,7 +607,7 @@ namespace Persistence.Migrations
             modelBuilder.Entity("Domain.Aggregates.Package", b =>
                 {
                     b.HasOne("Domain.Aggregates.User", "Owner")
-                        .WithMany("Packages")
+                        .WithMany("ReceivedPackages")
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -612,9 +619,17 @@ namespace Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .HasConstraintName("f_k_package__race_race_id");
 
+                    b.HasOne("Domain.Aggregates.User", "Sender")
+                        .WithMany("SentPackages")
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("f_k_package__user_sender_id");
+
                     b.Navigation("Owner");
 
                     b.Navigation("Race");
+
+                    b.Navigation("Sender");
                 });
 
             modelBuilder.Entity("Domain.Entities.PackageReceptionStatus", b =>
@@ -670,7 +685,9 @@ namespace Persistence.Migrations
 
                     b.Navigation("Logins");
 
-                    b.Navigation("Packages");
+                    b.Navigation("ReceivedPackages");
+
+                    b.Navigation("SentPackages");
                 });
 
             modelBuilder.Entity("Domain.Entities.Race", b =>
