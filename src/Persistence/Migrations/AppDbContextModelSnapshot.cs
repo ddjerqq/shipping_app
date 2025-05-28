@@ -248,6 +248,12 @@ namespace Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("email_shadow_hash");
 
+                    b.Property<string>("HomeNumber")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("home_number")
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+
                     b.Property<DateTime?>("LastModified")
                         .HasColumnType("TEXT")
                         .HasColumnName("last_modified");
@@ -472,61 +478,6 @@ namespace Persistence.Migrations
                     b.ToTable("race");
                 });
 
-            modelBuilder.Entity("Domain.Entities.UserClaim", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("id");
-
-                    b.Property<string>("ClaimType")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("claim_type");
-
-                    b.Property<string>("ClaimValue")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("claim_value");
-
-                    b.Property<DateTime>("Created")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created");
-
-                    b.Property<string>("CreatedBy")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_by");
-
-                    b.Property<DateTime?>("Deleted")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("deleted");
-
-                    b.Property<string>("DeletedBy")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("deleted_by");
-
-                    b.Property<DateTime?>("LastModified")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("last_modified");
-
-                    b.Property<string>("LastModifiedBy")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("last_modified_by");
-
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("user_id");
-
-                    b.HasKey("Id")
-                        .HasName("p_k_user_claim");
-
-                    b.HasIndex("UserId")
-                        .HasDatabaseName("i_x_user_claim_user_id");
-
-                    b.ToTable("user_claim");
-                });
-
             modelBuilder.Entity("Domain.Entities.UserLogin", b =>
                 {
                     b.Property<string>("Id")
@@ -650,18 +601,6 @@ namespace Persistence.Migrations
                     b.Navigation("Staff");
                 });
 
-            modelBuilder.Entity("Domain.Entities.UserClaim", b =>
-                {
-                    b.HasOne("Domain.Aggregates.User", "User")
-                        .WithMany("Claims")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("f_k_user_claim_user_user_id");
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("Domain.Entities.UserLogin", b =>
                 {
                     b.HasOne("Domain.Aggregates.User", "User")
@@ -681,8 +620,6 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.Aggregates.User", b =>
                 {
-                    b.Navigation("Claims");
-
                     b.Navigation("Logins");
 
                     b.Navigation("ReceivedPackages");
