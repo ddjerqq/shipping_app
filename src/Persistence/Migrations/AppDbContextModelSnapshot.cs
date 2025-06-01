@@ -277,7 +277,6 @@ namespace Persistence.Migrations
                         .HasColumnName("password_hash");
 
                     b.Property<string>("PersonalId")
-                        .IsRequired()
                         .HasMaxLength(12)
                         .HasColumnType("TEXT")
                         .HasColumnName("personal_id")
@@ -286,7 +285,6 @@ namespace Persistence.Migrations
                         .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
 
                     b.Property<string>("PersonalIdShadowHash")
-                        .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("personal_id_shadow_hash");
 
