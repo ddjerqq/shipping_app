@@ -271,7 +271,6 @@ namespace Persistence.Migrations
                         .HasColumnName("notify_by_sms");
 
                     b.Property<string>("PasswordHash")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("TEXT")
                         .HasColumnName("password_hash");
