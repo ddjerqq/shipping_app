@@ -277,7 +277,6 @@ namespace Persistence.Migrations
                         .HasColumnName("password_hash");
 
                     b.Property<string>("PersonalId")
-                        .IsRequired()
                         .HasMaxLength(12)
                         .HasColumnType("TEXT")
                         .HasColumnName("personal_id")
@@ -286,12 +285,10 @@ namespace Persistence.Migrations
                         .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
 
                     b.Property<string>("PersonalIdShadowHash")
-                        .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("personal_id_shadow_hash");
 
                     b.Property<string>("PhoneNumber")
-                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("TEXT")
                         .HasColumnName("phone_number")
@@ -300,7 +297,6 @@ namespace Persistence.Migrations
                         .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
 
                     b.Property<string>("PhoneNumberShadowHash")
-                        .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("phone_number_shadow_hash");
 
