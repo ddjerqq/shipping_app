@@ -479,6 +479,64 @@ namespace Persistence.Migrations
                     b.ToTable("race");
                 });
 
+            modelBuilder.Entity("Domain.Entities.UserClaim", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("created");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTime?>("Deleted")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("deleted");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("last_modified");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("last_modified_by");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("type");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("user_id");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("value");
+
+                    b.HasKey("Id")
+                        .HasName("p_k_user_claim");
+
+                    b.HasIndex("UserId", "Type")
+                        .IsUnique()
+                        .HasDatabaseName("i_x_user_claim_user_id_type");
+
+                    b.ToTable("user_claim");
+                });
+
             modelBuilder.Entity("Domain.Entities.UserLogin", b =>
                 {
                     b.Property<string>("Id")
@@ -602,6 +660,16 @@ namespace Persistence.Migrations
                     b.Navigation("Staff");
                 });
 
+            modelBuilder.Entity("Domain.Entities.UserClaim", b =>
+                {
+                    b.HasOne("Domain.Aggregates.User", null)
+                        .WithMany("Claims")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("f_k_user_claim_user_user_id");
+                });
+
             modelBuilder.Entity("Domain.Entities.UserLogin", b =>
                 {
                     b.HasOne("Domain.Aggregates.User", "User")
@@ -621,6 +689,8 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.Aggregates.User", b =>
                 {
+                    b.Navigation("Claims");
+
                     b.Navigation("Logins");
 
                     b.Navigation("ReceivedPackages");
