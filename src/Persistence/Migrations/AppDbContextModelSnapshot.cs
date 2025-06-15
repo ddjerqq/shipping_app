@@ -252,7 +252,13 @@ namespace Persistence.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("TEXT")
                         .HasColumnName("home_number")
-                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true)
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsQueryable", true)
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
+
+                    b.Property<string>("HomeNumberShadowHash")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("home_number_shadow_hash");
 
                     b.Property<DateTime?>("LastModified")
                         .HasColumnType("TEXT")
